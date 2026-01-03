@@ -1,0 +1,126 @@
+# Two-Player Snake Game
+
+A modern, browser-based two-player snake game with respawning mechanics and dynamic obstacles.
+
+## Features
+
+- **Two-Player Support**: Simultaneous gameplay for two players
+- **Respawning System**: Snakes respawn when they die, keeping the game continuous
+- **Dynamic Creatures**: Multi-segment creatures that move like snakes and serve as obstacles
+- **Full Window Size**: Game adapts to any screen size
+- **Visual Grid**: Clear grid system for precise movement
+- **Real-time Scoring**: Track points for both players
+
+## How to Play
+
+### Starting the Game
+
+1. Open `index.html` in any modern web browser
+2. Press **SPACE** to start the game
+
+### Controls
+
+- **Player 1 (Green Snake)**: W-A-S-D keys
+  - W: Move up
+  - S: Move down
+  - A: Move left
+  - D: Move right
+- **Player 2 (Blue Snake)**: Arrow keys
+  - ↑: Move up
+  - ↓: Move down
+  - ←: Move left
+  - →: Move right
+- **SPACE**: Pause/Resume game
+
+### Gameplay Rules
+
+1. **Objective**: Eat golden food pellets to grow your snake and increase your score
+2. **Growth**: Each food pellet eaten adds one segment to your snake and gives 10 points
+3. **Collisions**: Snakes die and respawn when they hit:
+   - Walls
+   - Their own body (after growing beyond 2 segments)
+   - The other player's snake
+   - Colored creatures
+4. **Respawning**: Dead snakes immediately respawn as 2-segment snakes in a safe location
+5. **Creatures**: Colored obstacles that spawn periodically, move slowly, and disappear after 15-25 seconds
+
+## Game Elements
+
+### Snakes
+
+- Start with 2 segments each
+- Minimum length of 2 segments (cannot shrink below this)
+- Player 1: Green with darker green head
+- Player 2: Blue with darker blue head
+
+### Food
+
+- Golden circular pellets
+- Spawn randomly in safe locations
+- Worth 10 points each
+- Cause snakes to grow by one segment
+
+### Creatures
+
+- Multi-colored, multi-segment obstacles
+- Move in snake-like patterns (no diagonal movement)
+- Spawn every 5 seconds (maximum 3 at a time)
+- Live for 15-25 seconds before disappearing
+- Deadly to touch - cause snake respawn
+
+## Technical Details
+
+### Files
+
+- `index.html` - Main game interface
+- `style.css` - Responsive styling and visual effects
+- `script.js` - Complete game logic and mechanics
+
+### Browser Compatibility
+
+- Works in all modern browsers (Chrome, Firefox, Safari, Edge)
+- Requires JavaScript enabled
+- Responsive design adapts to different screen sizes
+
+### Performance
+
+- 60 FPS rendering with requestAnimationFrame
+- Game logic runs at 120ms intervals for smooth gameplay
+- Efficient collision detection and entity management
+
+## Installation
+
+No installation required! Simply:
+
+1. Download or clone the project files
+2. Open `index.html` in your web browser
+3. Start playing immediately
+
+## Development
+
+The game is built with vanilla JavaScript, HTML5 Canvas, and CSS. Key systems include:
+
+- **Canvas Rendering**: Dynamic grid-based drawing system
+- **Collision Detection**: Efficient position-based collision checking
+- **Entity Management**: Modular system for snakes, food, and creatures
+- **Game State**: Proper pause/resume and respawn handling
+- **Responsive Design**: Automatic canvas resizing and grid adjustment
+
+## Future Enhancements
+
+Potential features for future versions:
+
+- Power-ups and special abilities
+- Territory control mechanics
+- Multiple game modes
+- Sound effects and music
+- Local multiplayer tournaments
+- Customizable snake appearances
+
+## License
+
+Open source - feel free to modify and distribute!
+
+---
+
+**Enjoy the game!** 🐍🎮
