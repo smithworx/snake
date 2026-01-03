@@ -75,6 +75,10 @@ class SnakeGame {
     this.initializeCanvas();
     this.initializeGame();
     this.setupEventListeners();
+
+    // Initial fullscreen check
+    setTimeout(() => this.handleFullscreenChange(), 100);
+
     this.gameLoop();
   }
 
@@ -98,7 +102,10 @@ class SnakeGame {
     };
 
     resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      this.handleFullscreenChange(); // Check for fullscreen on resize
+    });
   }
 
   initializeGame() {
@@ -484,8 +491,80 @@ class SnakeGame {
     return false;
   }
 
+  toggleInstructions() {
+    const instructionsElement = document.querySelector(".instructions");
+    const currentDisplay = window.getComputedStyle(instructionsElement).display;
+
+    if (currentDisplay === "none") {
+      instructionsElement.style.display = "block";
+      instructionsElement.style.fontSize = "10px";
+      instructionsElement.style.opacity = "0.6";
+    } else {
+      instructionsElement.style.display = "none";
+    }
+  }
+
+  handleFullscreenChange() {
+    const isFullscreen = !!(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement
+    );
+
+    const instructionsElement = document.querySelector(".instructions");
+    const scoreBoardElement = document.querySelector(".score-board");
+    const bodyElement = document.body;
+
+    // Check for various fullscreen conditions
+    const isLikelyFullscreen =
+      isFullscreen ||
+      window.innerHeight >= screen.height * 0.85 ||
+      window.innerHeight >= 700 ||
+      (window.outerHeight === screen.height &&
+        window.outerWidth === screen.width);
+
+    if (isLikelyFullscreen) {
+      // Hide instructions completely in fullscreen
+      bodyElement.classList.add("fullscreen-mode");
+      instructionsElement.style.display = "none";
+      scoreBoardElement.style.minHeight = "45px";
+      scoreBoardElement.style.padding = "8px 20px";
+    } else {
+      // Restore normal display
+      bodyElement.classList.remove("fullscreen-mode");
+      instructionsElement.style.display = "";
+      scoreBoardElement.style.minHeight = "";
+      scoreBoardElement.style.padding = "";
+    }
+  }
+
   setupEventListeners() {
+    // Fullscreen change detection
+    document.addEventListener("fullscreenchange", () =>
+      this.handleFullscreenChange()
+    );
+    document.addEventListener("webkitfullscreenchange", () =>
+      this.handleFullscreenChange()
+    );
+    document.addEventListener("mozfullscreenchange", () =>
+      this.handleFullscreenChange()
+    );
+    document.addEventListener("MSFullscreenChange", () =>
+      this.handleFullscreenChange()
+    );
+
+    // Initial check for fullscreen state
+    this.handleFullscreenChange();
+
     document.addEventListener("keydown", (e) => {
+      // Toggle instructions with 'I' key
+      if (e.key.toLowerCase() === "i") {
+        this.toggleInstructions();
+        e.preventDefault();
+        return;
+      }
+
       if (!this.gameStarted) {
         if (e.code === "Space") {
           this.startGame();

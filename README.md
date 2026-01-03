@@ -2,6 +2,8 @@
 
 A modern, browser-based two-player snake game with respawning mechanics and dynamic obstacles.
 
+![Snake Game Screenshot](images/snake-1.png)
+
 ## Features
 
 - **Two-Player Support**: Simultaneous gameplay for two players

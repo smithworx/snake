@@ -63,6 +63,7 @@ body {
 .game-status {
   text-align: center;
   flex: 1;
+  position: relative;
 }
 
 #gameStatus {
@@ -76,10 +77,31 @@ body {
   font-size: 12px;
   opacity: 0.8;
   line-height: 1.4;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Always hide instructions on tall screens (strong fullscreen indicator) */
+@media (min-height: 600px) {
+  .instructions {
+    display: none;
+  }
 }
 
 .instructions div {
   margin: 2px 0;
+}
+
+/* Instructions toggle for better space management */
+.instructions.compact {
+  font-size: 10px;
+  opacity: 0.6;
+  line-height: 1.2;
+}
+
+.instructions.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
 }
 
 #gameCanvas {
@@ -157,4 +179,38 @@ body {
   .instructions {
     display: none;
   }
+}
+
+/* More aggressive fullscreen detection and instruction hiding */
+@media screen and (min-height: 700px) {
+  .instructions {
+    display: none !important;
+  }
+
+  .score-board {
+    padding: 8px 20px !important;
+    min-height: 45px !important;
+  }
+
+  #gameStatus {
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+}
+
+/* For very wide screens (likely fullscreen) */
+@media screen and (min-width: 1200px) {
+  .instructions {
+    display: none !important;
+  }
+}
+
+/* Standard fullscreen detection */
+.fullscreen-mode .instructions {
+  display: none !important;
+}
+
+.fullscreen-mode .score-board {
+  padding: 8px 20px !important;
+  min-height: 45px !important;
 }
