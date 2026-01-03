@@ -8,7 +8,9 @@ A modern, browser-based two-player snake game with respawning mechanics and dyna
 
 - **Two-Player Support**: Simultaneous gameplay for two players
 - **Respawning System**: Snakes respawn when they die, keeping the game continuous
+- **Power-Up System**: Collectible power-ups with special abilities and effects
 - **Dynamic Creatures**: Multi-segment creatures that move like snakes and serve as obstacles
+- **Fullscreen Optimization**: Adaptive UI that optimizes for fullscreen gameplay
 - **Full Window Size**: Game adapts to any screen size
 - **Visual Grid**: Clear grid system for precise movement
 - **Real-time Scoring**: Track points for both players
@@ -33,18 +35,20 @@ A modern, browser-based two-player snake game with respawning mechanics and dyna
   - ←: Move left
   - →: Move right
 - **SPACE**: Pause/Resume game
+- **I**: Toggle instructions display (useful in fullscreen mode)
 
 ### Gameplay Rules
 
 1. **Objective**: Eat golden food pellets to grow your snake and increase your score
 2. **Growth**: Each food pellet eaten adds one segment to your snake and gives 10 points
-3. **Collisions**: Snakes die and respawn when they hit:
+3. **Power-ups**: Collect special power-ups for temporary abilities (see Power-ups section below)
+4. **Collisions**: Snakes die and respawn when they hit:
    - Walls
    - Their own body (after growing beyond 2 segments)
    - The other player's snake
-   - Colored creatures
-4. **Respawning**: Dead snakes immediately respawn as 2-segment snakes in a safe location
-5. **Creatures**: Colored obstacles that spawn periodically, move slowly, and disappear after 15-25 seconds
+   - Colored creatures (unless you have ghost mode active)
+5. **Respawning**: Dead snakes immediately respawn as 2-segment snakes in a safe location
+6. **Creatures**: Colored obstacles that spawn periodically, move slowly, and disappear after 15-25 seconds
 
 ## Game Elements
 
@@ -70,6 +74,18 @@ A modern, browser-based two-player snake game with respawning mechanics and dyna
 - Live for 15-25 seconds before disappearing
 - Deadly to touch - cause snake respawn
 
+### Power-ups
+
+Special collectible items that provide temporary abilities:
+
+- **⚡ Speed Boost** (Red): Increases movement speed for 5 seconds
+- **🛡️ Invincibility** (Green): Immune to collisions for 4 seconds
+- **👻 Ghost Mode** (Blue): Pass through creatures and other snakes for 3 seconds
+- **🔻 Shrink** (Magenta): Instantly reduces snake length by one segment
+- **💰 Double Points** (Yellow): Earn double points from food for 6 seconds
+
+Power-ups spawn every 8 seconds with a maximum of 2 active at once.
+
 ## Technical Details
 
 ### Files
@@ -83,12 +99,14 @@ A modern, browser-based two-player snake game with respawning mechanics and dyna
 - Works in all modern browsers (Chrome, Firefox, Safari, Edge)
 - Requires JavaScript enabled
 - Responsive design adapts to different screen sizes
+- Fullscreen optimizations for better gameplay experience
 
 ### Performance
 
 - 60 FPS rendering with requestAnimationFrame
 - Game logic runs at 120ms intervals for smooth gameplay
 - Efficient collision detection and entity management
+- Dynamic UI adaptation for fullscreen mode
 
 ## Installation
 
@@ -104,20 +122,22 @@ The game is built with vanilla JavaScript, HTML5 Canvas, and CSS. Key systems in
 
 - **Canvas Rendering**: Dynamic grid-based drawing system
 - **Collision Detection**: Efficient position-based collision checking
-- **Entity Management**: Modular system for snakes, food, and creatures
+- **Entity Management**: Modular system for snakes, food, creatures, and power-ups
+- **Power-up System**: Timed effects with visual indicators and state management
 - **Game State**: Proper pause/resume and respawn handling
 - **Responsive Design**: Automatic canvas resizing and grid adjustment
+- **Fullscreen Optimization**: Dynamic UI adaptation for fullscreen gameplay
 
 ## Future Enhancements
 
 Potential features for future versions:
 
-- Power-ups and special abilities
 - Territory control mechanics
-- Multiple game modes
+- Multiple game modes (survival, time attack, etc.)
 - Sound effects and music
 - Local multiplayer tournaments
 - Customizable snake appearances
+- Leaderboard system
 
 ## License
 
